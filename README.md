@@ -1,6 +1,6 @@
 # GUARD GRC plugin
 
-The GUARD GRC plugin brings GUARD's AI-governance workflows into Claude. Each skill is a step-by-step playbook that works through the GUARD connector (https://guard.aigovernance.ae/mcp) with your own GUARD login, so every answer comes from your GUARD organisation and GUARD's regulation library. Version 2.0.2.
+The GUARD GRC plugin brings GUARD's AI-governance workflows into Claude. Each skill is a step-by-step playbook that works through the GUARD connector (https://guard.aigovernance.ae/mcp) with your own GUARD login, so every answer comes from your GUARD organisation and GUARD's regulation library. Version 2.1.0.
 
 ## Skills
 

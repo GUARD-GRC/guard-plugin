@@ -4,7 +4,7 @@ description: Prepares an organisation for a regulator request in GUARD through t
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.0.2"
+  guard-version: "2.1.0"
   workflow: H - Prepare for a regulator
 ---
 

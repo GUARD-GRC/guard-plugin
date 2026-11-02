@@ -4,7 +4,7 @@ description: Closes an organisation's assessment gaps in GUARD through the GUARD
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.0.2"
+  guard-version: "2.1.0"
   workflow: E + F - Close my gaps
 ---
 
@@ -55,6 +55,7 @@ A finished GUARD assessment lists gaps. GUARD writes a policy that closes the ga
 
 ## If something fails
 - **"This organisation's GUARD plan does not include this tool."**: say so plainly; an organisation owner can review the plan in GUARD. Do not link to pricing or checkout pages.
+- **"This organisation's plan has no more policies for now"**: nothing was written; pass on the date GUARD gives; an organisation owner can review the plan in GUARD.
 - **A role refusal**: comments are open to every role; anything else needs an owner or editor, or the item's assignee for its status.
 - **Generate refused for an operational gap, or while GUARD is already writing a policy for that assessment**: drop the operational gaps, or wait for the running job.
 - **The plan is locked (completed, or awaiting approval)**: changes need the plan reopened, or the approval decided, in GUARD.

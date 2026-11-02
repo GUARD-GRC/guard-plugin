@@ -4,7 +4,7 @@ description: Runs a guided GUARD assessment through the GUARD connector, one que
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.0.2"
+  guard-version: "2.1.0"
   workflow: C + D - Run a guided assessment
 ---
 
@@ -67,6 +67,7 @@ GUARD asks a fixed set of questions, pre-filling some from what it already knows
 ## If something fails
 - **"This organisation's GUARD plan does not include this tool."**: say so plainly; an organisation owner can review the plan in GUARD. Do not link to pricing or checkout pages.
 - **A role refusal (the person is a viewer)**: an owner or editor of the organisation must run the assessment; the person can still read results.
+- **"This organisation's plan has no more company assessments for now"** (or AI-system assessments), **"This assessment's report has already been written … on this plan."**: nothing was started or written; pass on the date GUARD gives, and an organisation owner can review the plan in GUARD. Where the start tool says an assessment counts when its first report is written, confirm with the person before finishing one.
 - **Finish refused because key questions are not confirmed or the last question is unanswered**: ask those questions again and get explicit answers.
 - **"This organisation has reached today's limit for AI work in GUARD. It resets at midnight UTC."**: the answers are kept; finish after midnight UTC. Do not retry in a loop.
 - **"This organisation's trial budget for AI work has been used."**: the answers are kept; the trial's AI budget is spent, and an organisation owner can review the plan in GUARD. Do not retry.

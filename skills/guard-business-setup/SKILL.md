@@ -4,7 +4,7 @@ description: Sets up or updates an organisation's business profile in GUARD thro
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.0.2"
+  guard-version: "2.1.0"
   workflow: A - Set up my business in GUARD
 ---
 
@@ -31,7 +31,7 @@ If the person asks for GUARD's guided setup, onboarding, or to go one question a
 - what the company does and how it uses or builds AI, in their own words.
 
 ## Steps
-1. **Read the profile.** Call `GUARD:get_company_profile`. Show what is filled in, what is empty, and the date of GUARD's profile summary if there is one. On Foundation it returns only the name and GUARD's summary, ending "The rest of the business profile is not part of this organisation's GUARD plan.": show those two and say the other fields are not shown on this plan, never that they are empty.
+1. **Read the profile.** Call `GUARD:get_company_profile`. Show what is filled in, what is empty, and the date of GUARD's profile summary if there is one. When it returns only the name and GUARD's summary, ending "The rest of the business profile is not part of this organisation's GUARD plan.", show those two and say the other fields are not shown on this plan, never that they are empty.
 2. **Guided setup (one question at a time).** Run GUARD's own company setup, never a questionnaire kept in the chat. First call `GUARD:list_assessments`: the person's own setup in progress is in `company_setup`; continue it with `GUARD:get_assessment_question` (`conversation_id`) and tell the person where they stopped (`progress`, the `current` question). Only when none is in progress, call `GUARD:start_assessment` (`kind`) with `kind` `company_setup`. Ask GUARD's `current` question in plain words and send each answer as soon as it is given with `GUARD:answer_assessment_question` (`conversation_id`, `question_id`) and `answer_text` (or `skip` true for an optional field); the result's first line says whether GUARD saved it and what comes next. GUARD keeps every answer sent, so the person can stop at any time. When `ready_to_finish` is true and the person agrees, `GUARD:finish_assessment` (`conversation_id`) saves the answers to the profile and starts a fresh profile summary, which uses part of the AI allowance (`summary_job_id`; follow it as in step 5). To find out where the person stopped, look this way; never start a setup to look.
 3. **Ask and save as you go.** Ask for one missing or changed detail at a time. As soon as the person confirms a value, save that field alone with `GUARD:update_company_profile` and show the `changed` fields it reports; never collect answers in the chat to save later, so stopping loses nothing confirmed. `jurisdictions` and `registered_in` each replace the whole list, so send the full list (`registered_in` [] clears it). An empty text clears a field (never `company_name`). If the person gives a long text (for example their website's "About" page), draft a description of up to 5,000 characters: what the company does, its customers, where it operates, and which AI it uses or builds and for what. Show the draft and save it once they OK it. If the person stops, say what is saved and what is still missing.
 4. **Documents (optional).** Call `GUARD:list_company_documents` to show what GUARD already holds (at most 10 PDFs per organisation). To add a PDF:
@@ -46,7 +46,7 @@ If the person asks for GUARD's guided setup, onboarding, or to go one question a
    - then call `GUARD:get_company_profile` and show the new summary.
 
 ## What to show
-- Name the organisation. List the fields as label: value, and mark empty fields "not set" (on Foundation only the name and the summary are returned; do not mark the others "not set").
+- Name the organisation. List the fields as label: value, and mark empty fields "not set" (when the plan returns only the name and the summary, do not mark the others "not set").
 - After a save, show only what changed, then the GUARD link from the tool result.
 - Summaries: a short digest in 5–8 lines; offer the full text.
 - Suggest the next step in plain words, for example "add your AI systems to the inventory" or "run a company-wide assessment". Do not start it unasked.

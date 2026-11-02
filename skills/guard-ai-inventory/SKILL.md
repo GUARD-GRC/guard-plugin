@@ -4,7 +4,7 @@ description: Builds and maintains an organisation's AI system inventory in GUARD
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.0.2"
+  guard-version: "2.1.0"
   workflow: B - Build my AI system inventory
 ---
 
@@ -58,6 +58,7 @@ The inventory lists every AI system the organisation builds, buys or uses. Each 
 ## If something fails
 - **"This organisation's GUARD plan does not include this tool."**: say so plainly; an organisation owner can review the plan in GUARD. Do not link to pricing or checkout pages.
 - **A role refusal (the person is a viewer)**: an owner or editor of the organisation must make the change.
+- **"This organisation's plan has no room for another AI system."**: nothing was added; retiring a system in GUARD frees its place, or an organisation owner can review the plan in GUARD.
 - **The system is not found**: the id is wrong or belongs to another organisation. List the systems again.
 - **Classify is refused because the system has no completed assessment, or is retired**: say so, and suggest an AI-system assessment first.
 - **"This organisation has reached today's limit for AI work in GUARD. It resets at midnight UTC."**: the organisation's AI allowance for today is used up; try again after midnight UTC. Do not retry in a loop.
