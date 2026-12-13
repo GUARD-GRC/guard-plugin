@@ -1,7 +1,7 @@
 {
   "name": "guard-grc",
   "displayName": "GUARD GRC",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "GUARD GRC workflows for AI governance and compliance, run through the GUARD connector with your own GUARD login. Some answers are written by Claude (Anthropic), run by GUARD GRC.",
   "author": {
     "name": "GUARD GRC L.L.C-FZ",

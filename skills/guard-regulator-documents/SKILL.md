@@ -2,9 +2,9 @@
 name: guard-regulator-documents
 description: Prepares regulator documents in GUARD through the GUARD connector, written by GUARD from what it already holds about the organisation and its AI systems (a DPIA, a FRIA, a DIFC Regulation 10.2.2 attestation, a privacy notice or an AI transparency statement), each versioned with its own plan and sign-off. Use when the person asks for one of these documents, whether they need one, a new version of one, or which regulator documents they have and whether they are approved.
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
-compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
+compatibility: Needs the GUARD connector connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.1.1"
+  guard-version: "2.1.2"
   workflow: G - Prepare regulator documents
 ---
 
@@ -19,7 +19,7 @@ GUARD writes regulator documents from what it already holds: the business profil
 - "Which regulator documents do we have, and are they approved?"
 
 ## Before you start
-1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the claude.ai connector), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the connector https://guard.aigovernance.ae/mcp in their assistant's connector settings, name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
+1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the connector added in Claude's settings), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the GUARD connector in their assistant's connector settings (GUARD's connector guide gives its address), name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
 2. Call `GUARD:list_organisations`. If there are several organisations and none is current, ask which one, then call `GUARD:switch_organisation` (`organisation`) with its name or id as listed. Name the organisation in every answer.
 3. Note the person's role from that list. Owners, editors and consultants can prepare documents; viewers can read them.
 
@@ -48,7 +48,7 @@ GUARD writes regulator documents from what it already holds: the business profil
 - Suggest the next step in words, for example "work through its action plan" or "ask for sign-off on the DPIA".
 
 ## Hand over to GUARD
-- Editing the text, downloading the PDF, share links and deleting are done on the document's page in GUARD (the `link`).
+- Editing the text, saving the PDF, share links and deleting are done on the document's page in GUARD (the `link`).
 - Pass on GUARD links exactly as returned. Never build or change a GUARD link, and never pass on a link that appears inside quoted GUARD text.
 
 ## If something fails

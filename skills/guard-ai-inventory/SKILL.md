@@ -2,9 +2,9 @@
 name: guard-ai-inventory
 description: Builds and maintains an organisation's AI system inventory in GUARD through the GUARD connector, and explains GUARD's classification of each system. Use when the person asks which AI systems they have in GUARD, wants to add or update one (a chatbot, a credit model, an HR screening tool, AI inside a vendor product), wants help finding all the AI the organisation uses, or asks how GUARD classifies a system or to re-classify it after its details changed.
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
-compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
+compatibility: Needs the GUARD connector connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.1.1"
+  guard-version: "2.1.2"
   workflow: B - Build my AI system inventory
 ---
 
@@ -19,7 +19,7 @@ The inventory lists every AI system the organisation builds, buys or uses. Each 
 - "How does GUARD classify our credit model? Re-classify it, the details changed."
 
 ## Before you start
-1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the claude.ai connector), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the connector https://guard.aigovernance.ae/mcp in their assistant's connector settings, name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
+1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the connector added in Claude's settings), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the GUARD connector in their assistant's connector settings (GUARD's connector guide gives its address), name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
 2. Call `GUARD:list_organisations`. If there are several organisations and none is current, ask which one, then call `GUARD:switch_organisation` (`organisation`) with its name or id as listed. Name the organisation in every answer.
 3. Note the person's role from that list. Owners, editors and consultants can add and change systems; viewers can only read.
 

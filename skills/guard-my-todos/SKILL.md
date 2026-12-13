@@ -2,9 +2,9 @@
 name: guard-my-todos
 description: Shows what is waiting on the person in GUARD through the GUARD connector (sign-offs to approve or review, action items assigned to them, regulatory updates to acknowledge), requests or withdraws sign-offs, and prepares an approval or rejection that the person confirms on a GUARD page with a fresh authenticator code. Use when the person asks what is waiting for them in GUARD, whether there is anything to approve, to approve or reject an item, to send an item to someone for approval, to withdraw a request, or to mark an assigned action done.
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
-compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
+compatibility: Needs the GUARD connector connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.1.1"
+  guard-version: "2.1.2"
   workflow: I - My GUARD to-dos
 ---
 
@@ -19,7 +19,7 @@ In GUARD, anything that needs approval goes through a sign-off: assessments, pol
 - "Mark my training action done."
 
 ## Before you start
-1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the claude.ai connector), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the connector https://guard.aigovernance.ae/mcp in their assistant's connector settings, name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
+1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the connector added in Claude's settings), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the GUARD connector in their assistant's connector settings (GUARD's connector guide gives its address), name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
 2. Call `GUARD:list_organisations`. If there are several organisations and none is current, ask which one, then call `GUARD:switch_organisation` (`organisation`) with its name or id as listed. Name the organisation in every answer.
 3. Note the person's role from that list: owners, editors and consultants request and withdraw sign-offs; only the named approver (or the reviewer, at the review step) can decide; every role can comment.
 
