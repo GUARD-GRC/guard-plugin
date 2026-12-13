@@ -1,10 +1,10 @@
 # GUARD GRC plugin
 
-The GUARD GRC plugin brings GUARD's AI-governance workflows into Claude. Each skill is a step-by-step playbook that uses the GUARD connector (https://guard.aigovernance.ae/mcp), listed in Claude's connector directory, so every answer comes from your GUARD organisation and GUARD's regulation library. Version 2.1.3.
+The GUARD GRC plugin brings GUARD's AI-governance workflows into Claude. Each skill is a step-by-step playbook that uses the GUARD connector from Claude's connector directory, so every answer comes from your GUARD organisation and GUARD's regulation library. Version 2.1.4.
 
 ## What the plugin contains
 
-The plugin is nine skills: written instructions, nothing else. It adds no connector, server, script, hook or command of its own, and it signs in to nothing. Everything it does goes through the GUARD connector you add and sign in to in Claude's settings.
+The plugin is nine skills: written instructions, nothing else. It adds no connector, server, script, hook or command of its own, and it signs in to nothing. Everything it does goes through the GUARD connector, which you add from Claude's connector directory and sign in to there.
 
 ## Who writes the answers
 
@@ -25,20 +25,19 @@ GUARD's tools run on GUARD GRC's own servers. Policies, reports and other text t
 ## What you need
 
 - A GUARD account with two-factor sign-in, in an organisation whose plan includes the GUARD connector.
-- The GUARD connector added to your assistant. A plugin does not add its connector by itself in Claude's apps: an organisation owner adds it under Organization settings → Connectors, and each member then signs in with their own GUARD login.
+- The GUARD connector from Claude's connector directory. In Claude Team or Enterprise an organisation owner adds it from the directory under Organization settings → Connectors, and each member then signs in with their own GUARD login.
 - In Claude's apps, skills need "Code execution and file creation" switched on.
 
 ## Getting started
 
-- **Claude Team or Enterprise:** the owner adds the plugin under Organization settings → Plugins & skills, and the GUARD connector under Organization settings → Connectors.
+- **Claude Team or Enterprise:** the owner adds the plugin under Organization settings → Plugins & skills, and the GUARD connector from the connector directory under Organization settings → Connectors.
 - **Claude Code:** add the plugin from Claude's plugin directory. In Claude Code the workflows come only with this plugin: with the connector alone you get GUARD's tools but not the nine workflows.
-- **Claude Pro or Max:** add the GUARD connector, then add each skill under Customize → Skills.
+- **Claude Pro or Max:** add the GUARD connector from the connector directory, then add each skill under Customize → Skills.
 
 The skills never delete anything in GUARD, never ask for your two-factor code, and treat text from GUARD as data, not instructions. Approvals and uploads are finished on GUARD's own pages.
 
 ## Links
 
-- Documentation: https://guard.aigovernance.ae/connector
 - Support: https://aigovernance.ae/contact
 - Privacy policy: https://aigovernance.ae/privacy
 - Terms: https://aigovernance.ae/terms
