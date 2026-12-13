@@ -1,6 +1,10 @@
 # GUARD GRC plugin
 
-The GUARD GRC plugin brings GUARD's AI-governance workflows into Claude. Each skill is a step-by-step playbook that works through the GUARD connector (https://guard.aigovernance.ae/mcp) with your own GUARD login, so every answer comes from your GUARD organisation and GUARD's regulation library. Version 2.1.0.
+The GUARD GRC plugin brings GUARD's AI-governance workflows into Claude. Each skill is a step-by-step playbook that works through the GUARD connector (https://guard.aigovernance.ae/mcp) with your own GUARD login, so every answer comes from your GUARD organisation and GUARD's regulation library. Version 2.1.1.
+
+## Who writes the answers
+
+GUARD's tools run on GUARD GRC's own servers. Some of them pass your request to another AI model that writes the answer: Claude, made by Anthropic, which GUARD GRC runs under its own Anthropic account. Searches of GUARD's regulation library and of your company documents use OpenAI's embedding service, run by GUARD GRC, to find matching passages; that service writes no answers.
 
 ## Skills
 

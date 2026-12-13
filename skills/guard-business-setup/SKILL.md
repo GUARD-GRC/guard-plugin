@@ -4,7 +4,7 @@ description: Sets up or updates an organisation's business profile in GUARD thro
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector (https://guard.aigovernance.ae/mcp) connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.1.0"
+  guard-version: "2.1.1"
   workflow: A - Set up my business in GUARD
 ---
 
