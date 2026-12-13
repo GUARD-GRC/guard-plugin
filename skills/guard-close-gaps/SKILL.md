@@ -4,7 +4,7 @@ description: Closes an organisation's assessment gaps in GUARD through the GUARD
 license: Proprietary. © GUARD GRC L.L.C-FZ. All rights reserved.
 compatibility: Needs the GUARD connector connected, and a GUARD account with two-factor sign-in in an organisation whose plan includes the connector.
 metadata:
-  guard-version: "2.1.2"
+  guard-version: "2.1.3"
   workflow: E + F - Close my gaps
 ---
 
@@ -19,7 +19,7 @@ A finished GUARD assessment lists gaps. GUARD writes a policy that closes the ga
 - "Complete the plan."
 
 ## Before you start
-1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the connector added in Claude's settings), or as `mcp__plugin_guard-grc_GUARD__<tool>` (the GUARD GRC plugin's own server). If no GUARD tools are available, tell the person to add the GUARD connector in their assistant's connector settings (GUARD's connector guide gives its address), name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
+1. GUARD data comes from the GUARD connector's tools. They are named `GUARD:<tool>` here; in Claude Code they show as `mcp__claude_ai_GUARD__<tool>` (the connector added in Claude's settings). If no GUARD tools are available, tell the person to add the GUARD connector in their assistant's connector settings (GUARD's connector guide gives its address), name it "GUARD", and sign in with their GUARD login. GUARD requires two-factor sign-in. Stop until it is connected.
 2. Call `GUARD:list_organisations`. If there are several organisations and none is current, ask which one, then call `GUARD:switch_organisation` (`organisation`) with its name or id as listed. Name the organisation in every answer.
 3. Note the person's role from that list: owners, editors and consultants generate policies and manage plans; the person an action item is assigned to may change its status; viewers can read and comment.
 

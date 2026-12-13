@@ -10,7 +10,7 @@
       "name": "guard-grc",
       "source": "./",
       "description": "GUARD GRC workflows for AI governance and compliance, run through the GUARD connector with your own GUARD login. Some answers are written by Claude (Anthropic), run by GUARD GRC.",
-      "version": "2.1.2",
+      "version": "2.1.3",
       "category": "productivity",
       "homepage": "https://aigovernance.ae"
     }
